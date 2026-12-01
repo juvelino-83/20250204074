@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.naran_kompletu|default:"Portofóliu Pessoál" }}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { padding-top: 56px; }
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid rgba(255,255,255,0.3);
+        }
+        .section-padding { padding: 70px 0; }
+        .project-img { height: 200px; object-fit: cover; }
+        .skill-progress { height: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">{{ profile.naran_kompletu|default:"Portofóliu" }}</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    {% if experiences %}
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="/admin/">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajen Suksesu (Alerts) -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- 4.A HOME -->
+    <section id="home" class="hero-section text-center">
+        <div class="container">
+            {% if profile %}
+                {% if profile.fotografia %}
+                <img src="{{ profile.fotografia.url }}" alt="{{ profile.naran_kompletu }}" class="rounded-circle profile-img mb-4 shadow">
+                {% endif %}
+                <h1 class="display-5 fw-bold">{{ profile.naran_kompletu }}</h1>
+                <p class="lead mb-3">{{ profile.titulu_profisaun }}</p>
+                <p class="col-md-8 mx-auto mb-4">{{ profile.introdusaun_badak }}</p>
+                <a href="#contact" class="btn btn-light btn-lg fw-semibold px-4">
+                    <i class="bi bi-envelope-fill me-2"></i>Contact Me
+                </a>
+            {% else %}
+                <h1>Bem-vindu ba Portofóliu</h1>
+                <p>Favor login ba <a href="/admin/" class="text-warning">/admin/</a> hodi aumenta dadus perfil.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- 4.B ABOUT ME -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">About Me</h2>
+            {% if profile %}
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-4 mb-lg-0">
+                    <h4 class="fw-semibold mb-3">Biografia &amp; Deskrisaun</h4>
+                    <p class="text-muted">{{ profile.biografia|linebreaksbr }}</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm bg-light">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">Informasaun Pessoál</h5>
+                            <ul class="list-unstyled mb-0">
+                                {% if profile.data_moris %}
+                                <li class="mb-2"><strong><i class="bi bi-calendar-event me-2 text-primary"></i>Data Moris:</strong> {{ profile.data_moris }}</li>
+                                {% endif %}
+                                <li class="mb-2"><strong><i class="bi bi-geo-alt-fill me-2 text-primary"></i>Fatin Moris:</strong> {{ profile.fatin_moris }}</li>
+                                <li class="mb-2"><strong><i class="bi bi-envelope-fill me-2 text-primary"></i>Email:</strong> {{ profile.email }}</li>
+                                <li><strong><i class="bi bi-telephone-fill me-2 text-primary"></i>Telefone:</strong> {{ profile.telefone }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- 4.C EDUCATION -->
+    <section id="education" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Education</h2>
+            <div class="row g-4">
+                {% for edu in educations %}
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">{{ edu.tinan_hahu }} - {{ edu.tinan_remata }}</span>
+                            <h5 class="card-title fw-bold">{{ edu.nivel_edukasaun }}</h5>
+                            <p class="card-text text-muted mb-0"><i class="bi bi-mortarboard-fill me-2"></i>{{ edu.naran_instituisaun }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-muted">Seidauk iha dadus edukasaun.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.D SKILLS -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Skills</h2>
+            <div class="row g-4">
+                {% for skill in skills %}
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-semibold">{{ skill.naran_skill }}</span>
+                        <span class="text-muted">{{ skill.nivel_persentajen }}%</span>
+                    </div>
+                    <div class="progress skill-progress">
+                        <div class="progress-bar bg-primary" role="progressbar" data-width="{{ skill.nivel_persentajen }}"></div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-muted">Seidauk iha dadus skills.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.E PROJECTS -->
+    <section id="projects" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Projects</h2>
+            <div class="row g-4">
+                {% for project in projects %}
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        {% if project.fotografia %}
+                        <img src="{{ project.fotografia.url }}" class="card-img-top project-img" alt="{{ project.naran_projetu }}">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ project.naran_projetu }}</h5>
+                            <p class="card-text text-muted small flex-grow-1">{{ project.deskrisaun }}</p>
+                            <p class="mb-3"><span class="badge bg-secondary">{{ project.teknolojia }}</span></p>
+                            {% if project.link_projetu %}
+                            <a href="{{ project.link_projetu }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm mt-auto">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Haree Projetu
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-muted">Seidauk iha dadus projetu.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.F EXPERIENCE (OPSIONAL) -->
+    {% if experiences %}
+    <section id="experience" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Experience</h2>
+            <div class="row g-4">
+                {% for exp in experiences %}
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm bg-light">
+                        <div class="card-body">
+                            <span class="badge bg-dark mb-2">
+                                {{ exp.data_hahu }} - {% if exp.data_remata %}{{ exp.data_remata }}{% else %}Atual{% endif %}
+                            </span>
+                            <h5 class="card-title fw-bold">{{ exp.kargu_servisu }}</h5>
+                            <h6 class="card-subtitle mb-3 text-primary">{{ exp.naran_empresa }}</h6>
+                            <p class="card-text text-muted">{{ exp.deskrisaun }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- 4.G CONTACT -->
+    <section id="contact" class="section-padding {% if experiences %}bg-light{% endif %}">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Contact Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <form method="POST" action="#contact">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="naran_visitante" class="form-label">Naran Visitante</label>
+                                    <input type="text" id="naran_visitante" name="naran_visitante" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email_visitante" class="form-label">Email Visitante</label>
+                                    <input type="email" id="email_visitante" name="email_visitante" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="assuntu" class="form-label">Assuntu</label>
+                                    <input type="text" id="assuntu" name="assuntu" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mensajen" class="form-label">Mensajen</label>
+                                    <textarea id="mensajen" name="mensajen" rows="4" class="form-control" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                                    <i class="bi bi-send-fill me-2"></i>Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <small>&copy; 2026 {{ profile.naran_kompletu|default:"Portofóliu Pessoál" }}. Dezenvolve ho Django &amp; MySQL.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.progress-bar[data-width]').forEach(function (bar) {
+            bar.style.width = bar.getAttribute('data-width') + '%';
+        });
+    </script>
+</body>
+</html>
