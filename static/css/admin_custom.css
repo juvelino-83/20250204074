@@ -1,0 +1,253 @@
+:root {
+  --tl-red: #dc2626;
+  --tl-gold: #ffd23f;
+  --tl-bg: #261414;
+  --tl-card: #331b1b;
+  --tl-row-alt: #3b2020;
+  --tl-input: #442525;
+}
+
+/* 1. Background naroman uitoan (Warm Crimson Slate) - la nakukun metan liu */
+html, body, #container, #main, #content {
+  background-color: var(--tl-bg) !important;
+  color: #ffffff !important;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+}
+
+/* 2. Header Bar Leten */
+#header {
+  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 52%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #ffd23f !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+#header a:link, #header a:visited, #user-tools, #user-tools a {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+#header a:hover {
+  color: #ffd23f !important;
+}
+
+#site-name a {
+  color: #ffd23f !important;
+  -webkit-text-fill-color: #ffd23f !important;
+  font-weight: 800 !important;
+}
+
+/* 3. Breadcrumbs & Títulu */
+div.breadcrumbs {
+  background: #331b1b !important;
+  color: #fef08a !important;
+  border-bottom: 1px solid rgba(255, 210, 63, 0.4) !important;
+}
+
+div.breadcrumbs a {
+  color: #ffd23f !important;
+  font-weight: 600 !important;
+}
+
+#content h1 {
+  color: #ffd23f !important;
+  font-weight: 800 !important;
+}
+
+#content h2, #content h3, label, p {
+  color: #ffffff !important;
+}
+
+/* Help text (ezemplu: "Your password can't be too similar...") sai kláru no naroman */
+.help, p.help, form .aligned p.help, form .aligned div.help, .helptext, ul.errorlist + p, form .aligned ul {
+  color: #fde68a !important;
+  font-size: 0.9rem !important;
+  opacity: 0.95 !important;
+}
+
+/* 4. Kartaun Form, Fieldset, Module, no Tabela */
+.module,
+#changelist,
+#changelist-form,
+#content-related,
+.aligned,
+fieldset.module,
+.form-row {
+  background-color: var(--tl-card) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 210, 63, 0.35) !important;
+}
+
+fieldset.module,
+.module,
+#content-related {
+  border: 1px solid rgba(255, 210, 63, 0.45) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+.form-row {
+  border-bottom: 1px solid rgba(255, 210, 63, 0.22) !important;
+  padding: 1rem 1.2rem !important;
+}
+
+.module caption,
+.module h2,
+#content-related h2,
+#changelist-filter h2,
+#changelist-filter h3,
+thead th {
+  background: linear-gradient(90deg, #b91c1c, #92400e) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+thead th a:link, thead th a:visited, thead th .text a {
+  color: #ffd23f !important;
+}
+
+/* Tabela Lista Dadus */
+table,
+table tbody,
+table tr,
+table tr.row1,
+#result_list tbody tr:nth-child(odd) {
+  background-color: var(--tl-card) !important;
+  color: #ffffff !important;
+}
+
+table tr.row2,
+#result_list tbody tr:nth-child(even) {
+  background-color: var(--tl-row-alt) !important;
+  color: #ffffff !important;
+}
+
+table tr:hover,
+#result_list tbody tr:hover {
+  background-color: #4a2828 !important;
+}
+
+table th,
+table td,
+#result_list th,
+#result_list td {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 210, 63, 0.22) !important;
+  padding: 0.72rem 0.9rem !important;
+}
+
+table th a:link,
+table th a:visited,
+table td a:link,
+table td a:visited,
+#result_list th a,
+#result_list td a,
+#recent-actions-module a {
+  color: #ffd23f !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Toolbar, Paginator, Filter */
+#toolbar,
+div.actions,
+p.paginator,
+#changelist-filter {
+  background-color: var(--tl-card) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 210, 63, 0.35) !important;
+  border-radius: 10px !important;
+}
+
+#changelist-filter li,
+#changelist-filter a {
+  color: #fef3c7 !important;
+}
+
+#changelist-filter li.selected a {
+  color: #ffd23f !important;
+  font-weight: 700 !important;
+}
+
+/* 6. Kaixa Input, Password, Textarea, Select — Naroman & Kláru atu hakerek */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+textarea,
+select,
+.vTextField,
+.vLargeTextField {
+  background-color: var(--tl-input) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffd23f !important;
+  border-radius: 10px !important;
+  padding: 0.58rem 0.85rem !important;
+  font-size: 0.96rem !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  background-color: #522d2d !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.3) !important;
+  outline: none !important;
+}
+
+select option {
+  background-color: var(--tl-card) !important;
+  color: #ffffff !important;
+}
+
+/* 7. Butaun + Add, Change, Save, Change My Password */
+a.addlink,
+a.changelink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.25rem 0.65rem !important;
+  border-radius: 8px !important;
+  background-color: rgba(255, 210, 63, 0.22) !important;
+  border: 1px solid #ffd23f !important;
+  color: #ffd23f !important;
+  font-weight: 700 !important;
+}
+
+a.addlink:hover,
+a.changelink:hover {
+  background-color: #ffd23f !important;
+  color: #261414 !important;
+}
+
+.submit-row {
+  background-color: var(--tl-card) !important;
+  border: 1px solid rgba(255, 210, 63, 0.4) !important;
+  border-radius: 12px !important;
+  padding: 0.85rem 1.1rem !important;
+}
+
+input[type="submit"],
+.button,
+.submit-row input.default {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffd23f !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  padding: 0.6rem 1.25rem !important;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover,
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 210, 63, 0.35);
+}
+
+.mini-label, .quiet, span.mini {
+  color: #fde68a !important;
+}

@@ -1,0 +1,272 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin | Juvelino Portofolio26</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --tl-red: #da291c;
+      --tl-gold: #ffc72c;
+      --tl-dark: #120404;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(218, 41, 28, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(255, 199, 44, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #160404 0%, #260707 52%, #120303 100%);
+      overflow-x: hidden;
+    }
+
+    .login-glass-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 2.4rem 2.1rem;
+      border-radius: 26px;
+      background: rgba(28, 7, 7, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 199, 44, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 199, 44, 0.14);
+      animation: cardFadeUp 0.55s ease-out;
+    }
+
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tl-gold);
+      background: rgba(255, 199, 44, 0.12);
+      border: 1px solid rgba(255, 199, 44, 0.42);
+    }
+
+    .login-logo-ring {
+      width: 68px;
+      height: 68px;
+      margin: 1rem auto 0.85rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      color: var(--tl-gold);
+      background: linear-gradient(135deg, rgba(255, 199, 44, 0.24), rgba(218, 41, 28, 0.34));
+      border: 1.5px solid rgba(255, 199, 44, 0.65);
+      box-shadow: 0 8px 24px rgba(255, 199, 44, 0.25);
+    }
+
+    .login-title {
+      font-weight: 800;
+      font-size: 1.85rem;
+      background: linear-gradient(95deg, #ffffff 0%, #fff3cd 55%, #ffc72c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.25rem;
+    }
+
+    .login-subtitle {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 1.6rem;
+    }
+
+    .form-label-custom {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffdf85;
+      margin-bottom: 0.42rem;
+    }
+
+    .input-group-lux {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 3, 3, 0.75);
+      border: 1.5px solid rgba(255, 199, 44, 0.32);
+      border-radius: 14px;
+      padding: 0.15rem 0.85rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .input-group-lux:focus-within {
+      border-color: var(--tl-gold);
+      box-shadow: 0 0 0 3px rgba(255, 199, 44, 0.18);
+    }
+
+    .input-group-lux i.field-icon {
+      color: var(--tl-gold);
+      font-size: 1.05rem;
+      margin-right: 0.65rem;
+    }
+
+    .input-group-lux input {
+      width: 100%;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
+      padding: 0.68rem 0;
+      font-size: 0.96rem;
+    }
+
+    .input-group-lux input::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    /* Fix browser autofill background */
+    .input-group-lux input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #170404 inset !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .btn-toggle-pass {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 0 0 0 0.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .btn-toggle-pass:hover {
+      color: var(--tl-gold);
+    }
+
+    .btn-login-lux {
+      width: 100%;
+      padding: 0.82rem;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 199, 44, 0.65);
+      background: linear-gradient(135deg, #da291c 0%, #c81e1e 52%, #ff6b00 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 24px rgba(218, 41, 28, 0.42);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-login-lux:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 199, 44, 0.35);
+      color: #fff9e6;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--tl-gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      transition: background 0.22s ease, transform 0.22s ease;
+    }
+
+    .back-home-link:hover {
+      background: rgba(255, 199, 44, 0.14);
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-glass-card">
+    <div class="text-center">
+      <span class="login-top-pill">
+        <i class="bi bi-shield-lock-fill"></i> Área Administradór
+      </span>
+      <div class="login-logo-ring">
+        <i class="bi bi-person-badge-fill"></i>
+      </div>
+      <h1 class="login-title">Login</h1>
+      <p class="login-subtitle">Tama ba dashboard atu jere Ita-nia portfóliu</p>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-danger py-2 px-3 rounded-3 small mb-3 border-0" style="background: rgba(218,41,28,0.25); color: #ffd6d6;">
+          <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+      <div class="alert alert-danger py-2 px-3 rounded-3 small mb-3 border-0" style="background: rgba(218,41,28,0.25); color: #ffd6d6;">
+        <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> Username ka Password sala. Favor koko fali!
+      </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label-custom">Username</label>
+        <div class="input-group-lux">
+          <i class="bi bi-person-fill field-icon"></i>
+          <input type="text" name="username" id="id_username" placeholder="Hakerek username..." required autofocus>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="id_password" class="form-label-custom">Password</label>
+        <div class="input-group-lux">
+          <i class="bi bi-key-fill field-icon"></i>
+          <input type="password" name="password" id="id_password" placeholder="Hakerek password..." required>
+          <button type="button" class="btn-toggle-pass" onclick="togglePass()" title="Haree/Subar Password">
+            <i class="bi bi-eye-fill" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login-lux mb-3">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+      </button>
+    </form>
+
+    <div class="text-center mt-2">
+      <a href="/" class="back-home-link">
+        <i class="bi bi-house-door-fill"></i> Fila ba Pájina Prinsipál
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function togglePass() {
+      const inp = document.getElementById("id_password");
+      const icon = document.getElementById("eyeIcon");
+      if (inp.type === "password") {
+        inp.type = "text";
+        icon.classList.replace("bi-eye-fill", "bi-eye-slash-fill");
+      } else {
+        inp.type = "password";
+        icon.classList.replace("bi-eye-slash-fill", "bi-eye-fill");
+      }
+    }
+  </script>
+</body>
+</html>
